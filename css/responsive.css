@@ -1,31 +1,3 @@
-/* ==========================================================
-   responsive.css — адаптивные стили и доступность (КР №3)
-
-   Подключается ПОСЛЕ style.css, поэтому может переопределять
-   базовые правила. Подход Mobile First: сначала стили для
-   узкого экрана (360px), затем расширения через min-width.
-
-   Контрольные точки:
-     600px  — крупный телефон / маленький планшет
-     768px  — планшет
-     1024px — небольшой desktop
-     1280px — широкий desktop
-
-   Содержание:
-     1. Токены, доступность и вспомогательные классы
-     2. Адаптивные изображения
-     3. Шапка и навигация
-     4. Основной контент и hero-блок
-     5. Сетка карточек товаров
-     6. Каталог и боковой фильтр
-     7. Страница товара
-     8. Таблицы
-     9. Формы
-    10. Модальные окна и тост
-    11. Контакты, доставка, подвал
-    12. Предпочтения пользователя (motion, forced colors)
-   ========================================================== */
-
 
 /* ===============================
    1. Токены, доступность, утилиты
@@ -1309,18 +1281,17 @@ footer p:last-child {
 /* ==========================================================
    КР №4. Интерактивность: новые компоненты (Mobile First)
 
-   13. Шапка: переключатель темы и корзина со счётчиком
+   13. Шапка: корзина со счётчиком
    14. Карточка товара: бейдж, избранное, рейтинг, наличие
    15. Каталог: панель, счётчик, пустое состояние, пагинация
    16. Страница товара и модальное окно
    17. Корзина
    18. Формы: ошибки, сводка, результат заявки
-   19. Тёмная тема
    ========================================================== */
 
 
 /* ===============================
-   13. Шапка: тема и корзина
+   13. Шапка: корзина со счётчиком
    =============================== */
 
 .site-nav__actions {
@@ -1336,46 +1307,6 @@ footer p:last-child {
   width: var(--tap-size);
   height: var(--tap-size);
   text-decoration: none;
-}
-
-.theme-toggle {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--tap-size);
-  height: var(--tap-size);
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background-color: transparent;
-  color: var(--color-primary-dark);
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-
-.theme-toggle:hover {
-  border-color: var(--color-btn);
-  background-color: var(--color-btn);
-  color: var(--color-btn-text);
-}
-
-.theme-toggle svg {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-/* Показываем луну в светлой теме и солнце в тёмной */
-.theme-toggle__sun {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__moon {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__sun {
-  display: block;
 }
 
 .cart-badge {
@@ -2039,107 +1970,4 @@ footer p:last-child {
 
 .success-message[hidden] {
   display: none;
-}
-
-
-/* ===============================
-   19. Тёмная тема
-   Меняются цвета-токены; для элементов с белым фоном
-   добавлены отдельные правила.
-   =============================== */
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: #1b1415;
-  --color-surface: #261b1d;
-  --color-text: #f3e4de;
-  --color-border: #5a4246;
-  --color-primary-dark: #f2b8bf;
-  --color-ivory: #33262a;
-  --color-link: #f2a9b3;
-  --color-link-hover: #ffd0d6;
-  --color-action: #c4566a;
-  --color-action-hover: #432720;
-  --color-focus: #ffd0d6;
-  --color-danger: #ff9ba7;
-  --color-success-strong: #6fd08a;
-  --color-success-bg: #1d2e22;
-}
-
-:root[data-theme="dark"] body,
-:root[data-theme="dark"] .site-header,
-:root[data-theme="dark"] header {
-  background-color: var(--color-bg);
-}
-
-:root[data-theme="dark"] .cart-button,
-:root[data-theme="dark"] .qty__button,
-:root[data-theme="dark"] .form-field input,
-:root[data-theme="dark"] .form-field select,
-:root[data-theme="dark"] .form-field textarea,
-:root[data-theme="dark"] .filters-form input,
-:root[data-theme="dark"] .filters-form select {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-}
-
-:root[data-theme="dark"] .cart-button--header {
-  background-color: transparent;
-}
-
-:root[data-theme="dark"] .cart-button:hover,
-:root[data-theme="dark"] .cart-button--header:hover {
-  background-color: var(--color-btn);
-  color: var(--color-btn-text);
-}
-
-:root[data-theme="dark"] .site-nav__list a:hover {
-  background-color: var(--color-surface);
-  color: var(--color-link-hover);
-}
-
-:root[data-theme="dark"] .product-card,
-:root[data-theme="dark"] .catalog-filters,
-:root[data-theme="dark"] .product-dialog,
-:root[data-theme="dark"] .order-dialog {
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: 0 0 0 1px var(--color-border);
-}
-
-:root[data-theme="dark"] .favorite-button {
-  background-color: var(--color-surface);
-}
-
-:root[data-theme="dark"] .favorite-button.is-active {
-  background-color: var(--color-btn);
-}
-
-:root[data-theme="dark"] .product-card__badge--out {
-  background-color: #7a6460;
-}
-
-:root[data-theme="dark"] .order-result {
-  color: var(--color-text);
-}
-
-:root[data-theme="dark"] .order-result a {
-  color: var(--color-link);
-}
-
-:root[data-theme="dark"] .form-errors {
-  background-color: rgba(255, 155, 167, 0.1);
-}
-
-:root[data-theme="dark"] .success-message {
-  background-color: var(--color-success-bg);
-  color: var(--color-text);
-}
-
-:root[data-theme="dark"] img {
-  filter: brightness(0.92);
-}
-
-:root[data-theme="dark"] ::placeholder {
-  color: #b09a97;
 }

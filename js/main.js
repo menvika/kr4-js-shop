@@ -142,7 +142,6 @@ function initFiltersToggle() {
 /* ---------- Запуск ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
   initModals();
   initActionButtons();
   initNav();

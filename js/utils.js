@@ -12,7 +12,6 @@
 const STORAGE_KEYS = {
   cart: "kr4-cart",
   favorites: "kr4-favorites",
-  theme: "kr4-theme",
   promo: "kr4-promo",
 };
 

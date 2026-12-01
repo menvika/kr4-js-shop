@@ -5,14 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Каталог букетов: поиск, фильтр по категории, сортировка и пагинация.">
   <title>Каталог товаров — Учебный интернет-магазин</title>
-  <script>
-    /* Тема ставится до отрисовки страницы, чтобы не было «вспышки» светлой темы. */
-    try {
-      var savedTheme = JSON.parse(localStorage.getItem('kr4-theme'));
-      var dark = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    } catch (error) {}
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap">
@@ -23,7 +15,6 @@
   <script src="js/utils.js" defer></script>
   <script src="js/cart.js" defer></script>
   <script src="js/favorites.js" defer></script>
-  <script src="js/theme.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/catalog.js" defer></script>
@@ -46,13 +37,6 @@
     <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
     </symbol>
-    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-    </symbol>
-    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-    </symbol>
   </svg>
   <header>
     <div class="site-header">
@@ -69,10 +53,6 @@
             <li><a href="contacts.html">Контакты</a></li>
         </ul>
         <div class="site-nav__actions">
-          <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" aria-label="Включить тёмную тему">
-            <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-moon"></use></svg>
-            <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sun"></use></svg>
-          </button>
           <a class="cart-button cart-button--header" id="header-basket" href="cart.html" aria-label="Корзина">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>
             <span class="cart-badge" data-cart-count hidden>0</span>
