@@ -36,8 +36,6 @@ let catalogState = getDefaultCatalogState();
 
 /* ---------- Карточка товара ---------- */
 
-const BADGE_TEXT = { hit: "Хит", new: "Новинка" };
-
 function createProductCard(product, options = {}) {
   const id = String(product.id);
   const sizes = options.sizes || "(max-width: 599px) calc(100vw - 64px), (max-width: 899px) 45vw, 330px";
@@ -47,15 +45,13 @@ function createProductCard(product, options = {}) {
     dataset: { id, category: product.category },
   });
 
-  // Бейдж: «Нет в наличии» важнее, чем «Хит» или «Новинка».
-  const badgeKey = product.isAvailable ? product.badge : "out";
-  const badgeText = product.isAvailable ? BADGE_TEXT[product.badge] : "Нет в наличии";
+  // Ярлык «Нет в наличии» показываем только для товаров, которых нет.
   const media = createElement("div", { className: "product-card__media" });
-  if (badgeText) {
+  if (!product.isAvailable) {
     media.append(
       createElement("span", {
-        className: `product-card__badge product-card__badge--${badgeKey}`,
-        text: badgeText,
+        className: "product-card__badge product-card__badge--out",
+        text: "Нет в наличии",
       })
     );
   }

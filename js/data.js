@@ -12,7 +12,7 @@
      category    — значение из списка categories (совпадает с фильтром)
      price       — цена числом (не строкой!)
      isAvailable — есть ли товар в наличии
-   Дополнительные свойства: rating, reviews, badge, description,
+   Дополнительные свойства: rating, reviews, description,
    specs (характеристики) и image (данные для <picture>).
    ========================================================== */
 
@@ -33,7 +33,6 @@ const products = [
     isAvailable: true,
     rating: 4.8,
     reviews: 42,
-    badge: "hit",
     description:
       "Букет из тюльпанов и нарциссов в нежной весенней палитре, отлично подходит для подарка на праздник или день рождения.",
     specs: [
@@ -51,7 +50,6 @@ const products = [
     isAvailable: true,
     rating: 4.9,
     reviews: 58,
-    badge: "hit",
     description:
       "Пионы нежно-розового оттенка в премиальном оформлении — роскошный и очень стильный вариант для романтического подарка.",
     specs: [
@@ -69,7 +67,6 @@ const products = [
     isAvailable: true,
     rating: 4.7,
     reviews: 19,
-    badge: null,
     description:
       "Нежное ассорти в корзине — гармоничный микс цветов с уютной и элегантной подачей для любого случая.",
     specs: [
@@ -87,7 +84,6 @@ const products = [
     isAvailable: true,
     rating: 4.6,
     reviews: 27,
-    badge: "new",
     description:
       "Розовый букет из роз и пионов в классическом оформлении для торжественных событий, юбилеев и романтических сюрпризов.",
     specs: [
@@ -105,7 +101,6 @@ const products = [
     isAvailable: true,
     rating: 4.5,
     reviews: 15,
-    badge: "new",
     description:
       "Ассорти из ярких и нежных цветов, которое поднимает настроение и выглядит эффектно как в интерьере, так и в руках у получателя.",
     specs: [
@@ -123,7 +118,6 @@ const products = [
     isAvailable: true,
     rating: 4.8,
     reviews: 23,
-    badge: null,
     description:
       "Нежный моно-букет светло-розовых кустовых роз с лаконичной композицией и премиальной упаковкой.",
     specs: [
@@ -141,7 +135,6 @@ const products = [
     isAvailable: true,
     rating: 4.4,
     reviews: 31,
-    badge: null,
     description:
       "Миниатюрный букет из альстромерий — лёгкий, воздушный и очень свежий вариант для подарка без излишеств.",
     specs: [
@@ -159,7 +152,6 @@ const products = [
     isAvailable: false, // демонстрирует состояние «нет в наличии»
     rating: 5.0,
     reviews: 8,
-    badge: null,
     description:
       "Моно-букет ранункулюсов в корзине, созданный для элегантного подарка с акцентом на текстуру и объём цветка.",
     specs: [

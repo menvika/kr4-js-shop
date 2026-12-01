@@ -1430,10 +1430,6 @@ footer p:last-child {
   font-weight: 700;
 }
 
-.product-card__badge--new {
-  background-color: var(--color-success-strong);
-}
-
 .product-card__badge--out {
   background-color: #5c4a45;
 }
